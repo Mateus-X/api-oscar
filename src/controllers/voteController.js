@@ -27,7 +27,6 @@ exports.registerVote = async (req, res) => {
         return res.status(200).json({ message: "Voto registrado com sucesso." });
 
     } catch (error) {
-        // Verifica se o erro foi causado pela constraint de unicidade (código 23505 no Postgres)
         if (error.code === '23505') {
             return res.status(400).json({ message: "Este usuário já registrou um voto." });
         }

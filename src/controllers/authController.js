@@ -17,9 +17,12 @@ exports.login = async (req, res) => {
         }
 
         const user = result.rows[0];
-        const token = Math.floor(Math.random() * 101); // Retorna inteiro entre 0 e 100
+        let token = user.token;
 
-        await pool.query('UPDATE users SET token = $1 WHERE id = $2', [token, user.id]);
+        if (!token) {
+            token = Math.floor(Math.random() * 101); // Retorna inteiro entre 0 e 100
+            await pool.query('UPDATE users SET token = $1 WHERE id = $2', [token, user.id]);
+        }
 
         return res.status(200).json({ 
             message: "Autenticação realizada com sucesso.", 
